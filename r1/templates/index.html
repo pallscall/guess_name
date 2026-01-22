@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>{% block title %} Friends And Family {% endblock %}</h1>
+
+<p>Guess the member of your friends and family!</p>
+
+{% if feedback %}
+<div class="alert alert-danger">
+    <h4 class="alert-heading">Your guess was wrong!</h4>
+    <ul>
+        <li>
+            {% if feedback.correct_len %}
+                Length: Correct
+            {% else %}
+                Length: Incorrect
+            {% endif %}
+        </li>
+        <li>Correct letters but wrong place: {{ feedback.correct_wrong_place_count }}</li>
+        <li>Correct letters and correct place: {{ feedback.correct_place_count }}</li>
+    </ul>
+</div>
+{% endif %}
+
+<form method="post">
+    <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" name="name"
+               placeholder="e.g. Ryan"
+               value="{{ request.form['name'] if request.form else '' }}">
+        <small>Please enter a name of your friends and family!</small>
+    </div>
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Guess</button>
+    </div>
+</form>
+{% endblock %}
